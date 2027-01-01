@@ -31,23 +31,34 @@
       width: 100%;
     }
 
-    /* Primary Title: Serif Stack, All Caps, Expanded Tracking */
-    .brand-title {
-      font-family: "Baskerville", "Georgia", "Garamond", "Times New Roman", serif;
-      font-size: 2.25rem; /* Slightly smaller to compensate for caps expansion */
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em; /* Gives the caps breathing room */
-      margin-right: -0.12em; /* Offsets the trailing space on the last letter to keep it perfectly centered */
+    /* The name, above the logo and exactly as wide as it. The letters of each line are spread
+       evenly across that width, so the edges line up whatever font a device has. */
+    .brand {
+      width: 100%;
+      max-width: 280px; /* the logo's width */
+      margin: 0 auto;
     }
 
-    /* Subtitle: Inherits Sans-Serif Stack */
+    .brand-title,
     .brand-subtitle {
-      font-size: 1.35rem; /* Balanced with the new title weight */
-      font-weight: 400;
-      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
       text-transform: uppercase;
-      margin-top: 1.5rem;
+      line-height: 1;
+    }
+
+    /* Primary Title: Serif Stack, All Caps */
+    .brand-title {
+      font-family: "Baskerville", "Georgia", "Garamond", "Times New Roman", serif;
+      font-size: min(2.5rem, 11vw); /* leaves the caps breathing room at the logo's width */
+      font-weight: 600;
+    }
+
+    /* Subtitle: Inherits Sans-Serif Stack, small and widely spaced under the title */
+    .brand-subtitle {
+      font-size: min(1.45rem, 6.4vw);
+      font-weight: 400;
+      margin-top: 0.75rem;
     }
 
     .logo {
@@ -90,8 +101,15 @@
 </head>
 <body>
   <div class="container">
-    <h1 class="brand-title">Diamanti</h1>
-    
+    <div class="brand">
+      <h1 class="brand-title" aria-label="Diamanti">
+        <span aria-hidden="true">D</span><span aria-hidden="true">i</span><span aria-hidden="true">a</span><span aria-hidden="true">m</span><span aria-hidden="true">a</span><span aria-hidden="true">n</span><span aria-hidden="true">t</span><span aria-hidden="true">i</span>
+      </h1>
+      <p class="brand-subtitle" aria-label="Keyboard">
+        <span aria-hidden="true">K</span><span aria-hidden="true">e</span><span aria-hidden="true">y</span><span aria-hidden="true">b</span><span aria-hidden="true">o</span><span aria-hidden="true">a</span><span aria-hidden="true">r</span><span aria-hidden="true">d</span>
+      </p>
+    </div>
+
     <!-- Automatic Dark/Light Mode Logo Switching -->
     <picture>
       <!-- Served in Dark Mode (Pure Black Background) -->
@@ -99,9 +117,7 @@
       
       <!-- Fallback / Light Mode (Pure White Background) -->
       <img src="logo-dark.png" alt="DIAMANTI Music Keyboard Logo" class="logo">
-    </picture
-
-    <p class="brand-subtitle">Music Keyboard</p>
+    </picture>
 
     <!-- Secondary Action Link -->
     <a href="https://shop.diamantikeyboard.design" class="shop-link" target="_blank" rel="noopener">
